@@ -1,0 +1,40 @@
+class count_trans;
+    rand bit        resetn;
+    rand bit      up_down;
+    rand bit      load;
+    rand bit [3:0] data_in;
+    logic [3:0]     count;
+
+    static int trans_id = 0;   // Shared counter across all objects
+    //int        transaction_id; // Separate ID stored in each object
+
+    // Constraints
+    constraint c1 { resetn     dist   {0 := 1,  1 := 9}; }
+    constraint c2 { data_in   inside {[0:5]}; }//u change up to 2^4
+    constraint c3 { load      dist   {0 := 42, 1 := 48}; }
+    constraint c4 { up_down dist  {0 := 50, 1 := 50}; }
+
+
+
+    function void display(input string message);
+                begin
+
+        $display("--------------------------------------");
+        $display("%s", message);
+$display("TIME = %0t", $time);
+        $display("Transaction ID = %0d", trans_id);
+        $display("resetn = %0d", resetn);
+        $display("up_down      = %0d", up_down);
+        $display("load           = %0d", load);
+        $display("data_in  = %0d", data_in);
+        $display("count          = %0d", count);
+        $display("--------------------------------------");
+    end
+                endfunction
+       function void post_randomize();
+
+    this.display("randomize");
+    trans_id++;
+
+endfunction
+endclass
